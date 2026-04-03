@@ -1,0 +1,10 @@
+product_service\dto\ProductResponse$ProductResponseBuilder.class
+product_service\repository\ProductRepository.class
+product_service\service\ProductService.class
+product_service\dto\ProductRequest.class
+product_service\dto\ProductResponse.class
+product_service\ProductServiceApplication.class
+product_service\mapper\ProductMapper.class
+product_service\service\ProductServiceImpl.class
+product_service\entity\Product.class
+product_service\controller\ProductController.class
