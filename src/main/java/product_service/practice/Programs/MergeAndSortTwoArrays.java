@@ -1,12 +1,10 @@
 package product_service.practice.Programs;
 
 import product_service.entity.Product;
+import product_service.enums.ProductType;
 
 import java.math.BigDecimal;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Comparator;
-import java.util.List;
+import java.util.*;
 import java.util.stream.Collectors;
 
 public class MergeAndSortTwoArrays {
@@ -18,18 +16,18 @@ public class MergeAndSortTwoArrays {
         this.list2 = list2;
     }
 
-    public List<Integer> mergeAndSort(String order) {
-        List<Integer> mergedList = new ArrayList<>();
-        List<Product>  productList = Arrays.asList(new Product("aldj", "shampoo", "shampoo", new BigDecimal("50"), 9),
-                new Product("aldddj", "shampoo", "shampoo", new BigDecimal("20"), 30));
-
-        System.out.println(productList.stream().filter(p-> p.getQuantity() <= 222).collect(Collectors.groupingBy( p-> p.getName() + "_"+p.getQuantity())));
-
-        mergedList.addAll(list1);
-        mergedList.addAll(list2);
-        if(order.equals("asc")) {
-            return mergedList.stream().sorted().toList();
-        }
-        return mergedList.stream().sorted(Comparator.reverseOrder()).toList();
-    }
+//    public List<Integer> mergeAndSort(String order) {
+//        List<Integer> mergedList = new ArrayList<>();
+//        List<Product>  productList = Arrays.asList(new Product("aldj", "shampoo", "shampoo", new BigDecimal("50"), 9, Collections.singletonList(ProductType.CLOTHING)),
+//                new Product("aldddj", "shampoo", "shampoo", new BigDecimal("20"), 30, Collections.singletonList(ProductType.CLOTHING)));
+//
+//        System.out.println(productList.stream().filter(p-> p.getQuantity() <= 222).collect(Collectors.groupingBy( p-> p.getName() + "_"+p.getQuantity())));
+//
+//        mergedList.addAll(list1);
+//        mergedList.addAll(list2);
+//        if(order.equals("asc")) {
+//            return mergedList.stream().sorted().toList();
+//        }
+//        return mergedList.stream().sorted(Comparator.reverseOrder()).toList();
+//    }
 }

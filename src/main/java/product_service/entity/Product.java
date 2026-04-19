@@ -1,11 +1,10 @@
 package product_service.entity;
 
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
+import product_service.enums.ProductType;
+
 import java.math.BigDecimal;
 
 

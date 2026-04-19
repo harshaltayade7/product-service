@@ -5,6 +5,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 import product_service.dto.ProductRequest;
+import product_service.dto.ProductResponse;
 import product_service.dto.ProductSearchRequest;
 import product_service.entity.Product;
 import product_service.service.ProductService;
@@ -19,7 +20,7 @@ public class ProductController {
     private ProductService productService;
 
     @GetMapping("/get-products")
-    public List<Product> getAllProducts() {
+    public ProductResponse getAllProducts() {
         return productService.getAllProducts();
     }
 

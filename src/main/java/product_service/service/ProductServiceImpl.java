@@ -4,8 +4,10 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import product_service.dto.ProductRequest;
+import product_service.dto.ProductResponse;
 import product_service.dto.ProductSearchRequest;
 import product_service.entity.Product;
+import product_service.enums.ProductType;
 import product_service.exception.ProductNotFoundException;
 import product_service.repository.ProductCustomRepository;
 import product_service.repository.ProductRepository;
@@ -48,11 +50,14 @@ public class ProductServiceImpl implements ProductService  {
     }
 
     @Override
-    public List<Product> getAllProducts() {
-        return productRepository.findAll().stream()
+    public ProductResponse getAllProducts() {
+        ProductResponse productResponse = new ProductResponse();
+        productResponse.setProductList(productRepository.findAll().stream()
 //                .filter(product -> product.getPrice().compareTo(BigDecimal.valueOf(20)) < 0 && product.getName().equals("parle-g"))
                 .sorted(Comparator.comparing(Product::getPrice).thenComparing((Product::getName)))
-                .toList();
+                .toList());
+        productResponse.setProductTypes(ProductType.LIST);
+        return productResponse;
     }
 
     @Override
